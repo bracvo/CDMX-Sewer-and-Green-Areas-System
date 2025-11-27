@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Ecológico CDMX - Sistema de Alcantarillado y Zonas Verdes</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Nuestros estilos -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Sistema Ecológico - Ciudad de México</h1>
+            <p>Mapa interactivo de zonas verdes y sistema de alcantarillado</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-section">
+                <h3>🗺️ Capas del Mapa</h3>
+                <label>
+                    <input type="checkbox" id="parks-layer" checked>
+                    🌳 Zonas Verdes
+                </label>
+                <label>
+                    <input type="checkbox" id="sewers-layer" checked>
+                    🚰 Alcantarillado
+                </label>
+                <label>
+                    <input type="checkbox" id="flood-layer" checked>
+                    ⚠️ Áreas de Riesgo
+                </label>
+                <label>
+                    <input type="checkbox" id="absorption-layer">
+                    💧 Capacidad de Absorción
+                </label>
+            </div>
+
+            <div class="control-section">
+                <h3>🌧️ Simulador de Lluvia</h3>
+                <div class="slider-container">
+                    <label>Intensidad de Lluvia:</label>
+                    <input type="range" id="rain-intensity" min="0" max="100" value="0">
+                    <span id="rain-value">0%</span>
+                </div>
+                <div class="button-group">
+                    <button id="simulate-rain" class="btn-primary">🌧️ Simular Lluvia Intensa</button>
+                    <button id="reset-simulation" class="btn-secondary">🔄 Reiniciar</button>
+                </div>
+                
+                <!-- Clima Actual -->
+                <div class="weather-controls">
+                    <h4>🌤️ Clima Actual CDMX</h4>
+                    <button id="get-weather" class="btn-info">📡 Obtener Clima Actual</button>
+                    <div class="weather-info">
+                        <p>🌡️ Temperatura: <span id="current-temp">--</span>°C</p>
+                        <p>💧 Humedad: <span id="current-humidity">--</span>%</p>
+                        <p>🌧️ Precipitación: <span id="current-precipitation">--</span> mm/h</p>
+                        <p>💨 Viento: <span id="current-wind">--</span> km/h</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>📊 Estadísticas CDMX</h3>
+                <div id="stats">
+                    <p>🌳 Zonas Verdes: <span id="parks-count">0</span></p>
+                    <p>📏 Área Total: <span id="total-area">0</span> ha</p>
+                    <p>🌲 Total Árboles: <span id="total-trees">0</span></p>
+                    <p>🚰 Alcantarillado: <span id="sewers-length">0</span> km</p>
+                    <p>⚠️ Áreas de Riesgo: <span id="risk-areas">0</span></p>
+                    <p>💧 Absorción: <span id="absorption-rate">0</span>%</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de Reportes -->
+        <div class="reports-panel">
+            <h3>📊 Generador de Reportes</h3>
+            <div class="report-options">
+                <label>
+                    <input type="checkbox" id="include-stats" checked>
+                    Incluir Estadísticas
+                </label>
+                <label>
+                    <input type="checkbox" id="include-recommendations" checked>
+                    Incluir Recomendaciones
+                </label>
+            </div>
+            <div class="report-buttons">
+                <button id="generate-pdf" class="report-btn pdf-btn">
+                    📄 Generar Reporte PDF
+                </button>
+            </div>
+            <div id="report-status" class="report-status"></div>
+        </div>
+
+        <!-- EL MAPA -->
+        <div id="map-container">
+            <div id="map"></div>
+        </div>
+
+        <div class="legend">
+            <h4>Leyenda</h4>
+            <div class="legend-item">
+                <span class="legend-color park-color"></span>
+                <span>Parques y Zonas Verdes</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color sewer-color"></span>
+                <span>Red de Alcantarillado</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color flood-color"></span>
+                <span>Áreas de Inundación</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color absorption-color"></span>
+                <span>Capacidad de Absorción</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color university-color"></span>
+                <span>Zona Universitaria</span>
+            </div>
+        </div>
+
+        <!-- Información del Sistema -->
+        <div class="system-info">
+            <h4>ℹ️ Información del Sistema</h4>
+            <p><strong>Ciudad:</strong> Ciudad de México</p>
+            <p><strong>Datos mostrados:</strong> Zonas verdes, red de alcantarillado, áreas de riesgo</p>
+            <p><strong>Fuente:</strong> Datos simulados para demostración</p>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Nuestros scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
